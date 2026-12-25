@@ -11,8 +11,147 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Action Buttons ── */
+    .btn--approve {
+      background-color: #16a34a;
+      color: #ffffff;
+      padding: 0.38rem 0.9rem;
+      font-size: 0.74rem;
+      border: none;
+      border-radius: 9999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn--approve:hover { background-color: #15803d; transform: translateY(-1px); }
+
+    .btn--reject {
+      background-color: #dc2626;
+      color: #ffffff;
+      padding: 0.38rem 0.9rem;
+      font-size: 0.74rem;
+      border: none;
+      border-radius: 9999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn--reject:hover { background-color: #b91c1c; transform: translateY(-1px); }
+
+    .btn--approve:disabled,
+    .btn--reject:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .action-cell {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    /* ── Status badges ── */
+    .pkg-badge--approved {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+    .pkg-badge--rejected {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+    .pkg-badge--new {
+      background-color: #e6f2fa;
+      color: #1f5c85;
+    }
+
+    /* ── Stat cards ── */
+    .admin-stat--approved .admin-stat__value { color: #15803d; }
+    .admin-stat--rejected .admin-stat__value { color: #b91c1c; }
+
+    /* ── Section tabs ── */
+    .admin-tabs {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.15rem;
+      flex-wrap: wrap;
+    }
+    .admin-tab {
+      padding: 0.52rem 1.25rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(31, 77, 111, 0.22);
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blue-900);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .admin-tab:hover { background-color: #edf4f9; }
+    .admin-tab.is-active {
+      background-color: var(--blue-800);
+      color: #ffffff;
+      border-color: var(--blue-800);
+    }
+    .admin-tab--approved.is-active { background-color: #16a34a; border-color: #16a34a; }
+    .admin-tab--rejected.is-active { background-color: #dc2626; border-color: #dc2626; }
+
+    /* ── Site nav quick links ── */
+    .admin-sitenav {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.1rem;
+      background-color: #ffffff;
+      border: 1px solid rgba(31, 77, 111, 0.12);
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(21, 57, 84, 0.05);
+    }
+    .admin-sitenav__label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted-dark);
+      margin-right: 0.25rem;
+    }
+    .btn--sitenav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.44rem 1.05rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(31, 77, 111, 0.22);
+      background-color: #f0f5f9;
+      color: var(--blue-900);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+    }
+    .btn--sitenav:hover {
+      background-color: var(--blue-800);
+      color: #ffffff;
+      border-color: var(--blue-800);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(21, 57, 84, 0.16);
+    }
+    .btn--sitenav svg { opacity: 0.8; }
+
+    /* table th for Actions column */
+    .admin-table-card .pricing-table th:last-child,
+    .admin-table-card .pricing-table td:last-child { text-align: center; }
+  </style>
 </head>
 <body class="admin-body">
+
   <!-- Password Gate -->
   <section class="admin-gate" id="adminGate">
     <form class="admin-gate__card" id="loginForm">
@@ -56,6 +195,27 @@
       </div>
     </header>
 
+    <!-- Site Navigation Quick Links -->
+    <nav class="admin-sitenav" aria-label="Site quick links">
+      <span class="admin-sitenav__label">Go to site:</span>
+
+      <a href="index.html#services" target="_blank" class="btn--sitenav">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Plans &amp; Meals
+      </a>
+
+      <a href="index.html#services" target="_blank" class="btn--sitenav">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Explore Plans
+      </a>
+
+      <a href="index.html#contact" target="_blank" class="btn--sitenav">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        Book Consulting
+      </a>
+    </nav>
+
+    <!-- Stats -->
     <section class="admin-stats">
       <div class="admin-stat">
         <span class="admin-stat__label">Total Reservations</span>
@@ -65,8 +225,17 @@
         <span class="admin-stat__label">Showing</span>
         <strong class="admin-stat__value" id="statShowing">0</strong>
       </div>
+      <div class="admin-stat admin-stat--approved">
+        <span class="admin-stat__label">Approved</span>
+        <strong class="admin-stat__value" id="statApproved">0</strong>
+      </div>
+      <div class="admin-stat admin-stat--rejected">
+        <span class="admin-stat__label">Rejected</span>
+        <strong class="admin-stat__value" id="statRejected">0</strong>
+      </div>
     </section>
 
+    <!-- Toolbar -->
     <div class="admin-toolbar">
       <input
         type="search"
@@ -77,6 +246,14 @@
       <span class="admin-status" id="adminStatus"></span>
     </div>
 
+    <!-- Section Tabs -->
+    <div class="admin-tabs">
+      <button class="admin-tab is-active" data-tab="all">All</button>
+      <button class="admin-tab admin-tab--approved" data-tab="approved">Approved</button>
+      <button class="admin-tab admin-tab--rejected" data-tab="rejected">Rejected</button>
+    </div>
+
+    <!-- Reservations Table -->
     <div class="pricing-card admin-table-card">
       <div class="pricing-table-wrap">
         <table class="pricing-table">
@@ -90,11 +267,12 @@
               <th>Service / Plan</th>
               <th>Notes</th>
               <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="reservationsBody">
             <tr>
-              <td colspan="8" class="admin-empty">Loading reservations...</td>
+              <td colspan="9" class="admin-empty">Loading reservations...</td>
             </tr>
           </tbody>
         </table>
@@ -106,46 +284,112 @@
     // Paste your deployed Google Apps Script Web App URL here:
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzWITTNKwtDQQWsSJtxauhWVEuDE6ll1bmG3RptOBqKhdSKDnbmasgr0WSEDkLdVCaN/exec';
     const SESSION_KEY = 'nutrition_admin_pw';
+    const STATUS_KEY  = 'nutrition_admin_statuses'; // persists approve/reject in localStorage
 
-    const gate = document.getElementById('adminGate');
-    const panel = document.getElementById('adminPanel');
-    const loginForm = document.getElementById('loginForm');
+    const gate        = document.getElementById('adminGate');
+    const panel       = document.getElementById('adminPanel');
+    const loginForm   = document.getElementById('loginForm');
     const passwordInput = document.getElementById('adminPassword');
-    const loginError = document.getElementById('loginError');
-    const logoutBtn = document.getElementById('logoutBtn');
-    const refreshBtn = document.getElementById('refreshBtn');
+    const loginError  = document.getElementById('loginError');
+    const logoutBtn   = document.getElementById('logoutBtn');
+    const refreshBtn  = document.getElementById('refreshBtn');
     const searchInput = document.getElementById('searchInput');
     const adminStatus = document.getElementById('adminStatus');
-    const tbody = document.getElementById('reservationsBody');
-    const statTotal = document.getElementById('statTotal');
+    const tbody       = document.getElementById('reservationsBody');
+    const statTotal   = document.getElementById('statTotal');
     const statShowing = document.getElementById('statShowing');
+    const statApproved = document.getElementById('statApproved');
+    const statRejected = document.getElementById('statRejected');
+    const tabs        = document.querySelectorAll('.admin-tab');
 
     let allReservations = [];
+    let activeTab = 'all';
+    // Map of reservation unique key → 'approved' | 'rejected' | 'new'
+    let statusOverrides = {};
+
+    /* ── Persist / restore statuses ── */
+    function loadStatuses() {
+      try { statusOverrides = JSON.parse(localStorage.getItem(STATUS_KEY)) || {}; }
+      catch { statusOverrides = {}; }
+    }
+    function saveStatuses() {
+      localStorage.setItem(STATUS_KEY, JSON.stringify(statusOverrides));
+    }
+
+    /* ── Unique key for a reservation row ── */
+    function rowKey(r) {
+      return `${r.timestamp}|${r.email}|${r.service}`;
+    }
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, (ch) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[ch]));
     }
 
-    function renderRows(rows) {
-      statTotal.textContent = allReservations.length;
+    function getStatus(r) {
+      return statusOverrides[rowKey(r)] || r.status || 'New';
+    }
+
+    function badgeClass(status) {
+      const s = status.toLowerCase();
+      if (s === 'approved') return 'pkg-badge--approved';
+      if (s === 'rejected') return 'pkg-badge--rejected';
+      return 'pkg-badge--new';
+    }
+
+    function updateStatCounts() {
+      let approved = 0, rejected = 0;
+      allReservations.forEach(r => {
+        const s = getStatus(r).toLowerCase();
+        if (s === 'approved') approved++;
+        else if (s === 'rejected') rejected++;
+      });
+      statApproved.textContent = approved;
+      statRejected.textContent = rejected;
+    }
+
+    function getFilteredRows() {
+      const q = searchInput.value.trim().toLowerCase();
+      let rows = allReservations;
+
+      // filter by tab
+      if (activeTab !== 'all') {
+        rows = rows.filter(r => getStatus(r).toLowerCase() === activeTab);
+      }
+
+      // filter by search
+      if (q) {
+        rows = rows.filter(r =>
+          [r.name, r.email, r.phone, r.service, r.date, r.message]
+            .join(' ').toLowerCase().includes(q)
+        );
+      }
+      return rows;
+    }
+
+    function renderRows() {
+      const rows = getFilteredRows();
+      statTotal.textContent   = allReservations.length;
       statShowing.textContent = rows.length;
+      updateStatCounts();
 
       if (!rows.length) {
-        tbody.innerHTML =
-          '<tr><td colspan="8" class="admin-empty">No reservations found.</td></tr>';
+        const msg = activeTab === 'all'
+          ? 'No reservations found.'
+          : `No ${activeTab} reservations.`;
+        tbody.innerHTML = `<tr><td colspan="9" class="admin-empty">${msg}</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = rows
-        .map(
-          (r) => `
-          <tr>
+      tbody.innerHTML = rows.map(r => {
+        const status   = getStatus(r);
+        const key      = escapeHtml(rowKey(r));
+        const isApproved = status.toLowerCase() === 'approved';
+        const isRejected = status.toLowerCase() === 'rejected';
+
+        return `
+          <tr data-row-key="${key}">
             <td>${escapeHtml(r.timestamp)}</td>
             <td><strong>${escapeHtml(r.name)}</strong></td>
             <td><a href="mailto:${escapeHtml(r.email)}" class="admin-link">${escapeHtml(r.email)}</a></td>
@@ -153,44 +397,69 @@
             <td>${escapeHtml(r.date)}</td>
             <td>${escapeHtml(r.service)}</td>
             <td>${escapeHtml(r.message || '—')}</td>
-            <td><span class="pkg-badge pkg-badge--basic">${escapeHtml(r.status || 'New')}</span></td>
+            <td><span class="pkg-badge ${badgeClass(status)}">${escapeHtml(status)}</span></td>
+            <td>
+              <div class="action-cell">
+                <button
+                  class="btn--approve"
+                  data-action="approve"
+                  data-key="${key}"
+                  ${isApproved ? 'disabled' : ''}
+                  title="Approve this reservation"
+                >✓ Approve</button>
+                <button
+                  class="btn--reject"
+                  data-action="reject"
+                  data-key="${key}"
+                  ${isRejected ? 'disabled' : ''}
+                  title="Reject this reservation"
+                >✗ Reject</button>
+              </div>
+            </td>
           </tr>
-        `
-        )
-        .join('');
+        `;
+      }).join('');
     }
 
-    function filterReservations() {
-      const q = searchInput.value.trim().toLowerCase();
-      if (!q) {
-        renderRows(allReservations);
-        return;
-      }
-      const filtered = allReservations.filter((r) =>
-        [r.name, r.email, r.phone, r.service, r.date, r.message]
-          .join(' ')
-          .toLowerCase()
-          .includes(q)
-      );
-      renderRows(filtered);
-    }
+    /* ── Delegate action button clicks ── */
+    tbody.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+
+      const action = btn.dataset.action;         // 'approve' | 'reject'
+      const key    = btn.dataset.key;
+
+      // Find the reservation by its key
+      const r = allReservations.find(r => rowKey(r) === key);
+      if (!r) return;
+
+      const newStatus = action === 'approve' ? 'approved' : 'rejected';
+      statusOverrides[rowKey(r)] = newStatus;
+      saveStatuses();
+      renderRows();
+    });
+
+    /* ── Tab switching ── */
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        activeTab = tab.dataset.tab;
+        renderRows();
+      });
+    });
 
     async function fetchReservations(password) {
-      if (
-        !GOOGLE_SCRIPT_URL ||
-        GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL'
-      ) {
-        adminStatus.textContent =
-          'Set GOOGLE_SCRIPT_URL in admin.html to load live Google Sheet data.';
-        tbody.innerHTML =
-          '<tr><td colspan="8" class="admin-empty">Google Apps Script URL not configured yet.</td></tr>';
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+        adminStatus.textContent = 'Set GOOGLE_SCRIPT_URL in admin.html to load live Google Sheet data.';
+        tbody.innerHTML = '<tr><td colspan="9" class="admin-empty">Google Apps Script URL not configured yet.</td></tr>';
         return true;
       }
 
-      adminStatus.textContent = 'Syncing with Google Sheet...';
+      adminStatus.textContent = 'Syncing with Google Sheet…';
       try {
         const url = `${GOOGLE_SCRIPT_URL}?password=${encodeURIComponent(password)}`;
-        const res = await fetch(url);
+        const res  = await fetch(url);
         const data = await res.json();
 
         if (!data.ok) {
@@ -198,31 +467,27 @@
           return false;
         }
 
-        allReservations = Array.isArray(data.reservations)
-          ? data.reservations
-          : [];
-        filterReservations();
+        allReservations = Array.isArray(data.reservations) ? data.reservations : [];
+        renderRows();
         adminStatus.textContent = 'Up to date';
         return true;
       } catch (err) {
         adminStatus.textContent = 'Failed to fetch data. Check Web App URL & access.';
-        tbody.innerHTML =
-          '<tr><td colspan="8" class="admin-empty">Could not reach Google Sheet endpoint.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="admin-empty">Could not reach Google Sheet endpoint.</td></tr>';
         return true;
       }
     }
 
     async function unlockWithPassword(password) {
       loginError.textContent = '';
-
       if (password !== '1234') {
         loginError.textContent = 'Incorrect password. Please try again.';
         return;
       }
-
       sessionStorage.setItem(SESSION_KEY, password);
-      gate.hidden = true;
+      gate.hidden  = true;
       panel.hidden = false;
+      loadStatuses();
       await fetchReservations(password);
     }
 
@@ -235,7 +500,7 @@
       sessionStorage.removeItem(SESSION_KEY);
       passwordInput.value = '';
       panel.hidden = true;
-      gate.hidden = false;
+      gate.hidden  = false;
     });
 
     refreshBtn.addEventListener('click', async () => {
@@ -243,7 +508,7 @@
       if (pw) await fetchReservations(pw);
     });
 
-    searchInput.addEventListener('input', filterReservations);
+    searchInput.addEventListener('input', renderRows);
 
     // Auto-unlock if already logged in during this browser session
     const savedPw = sessionStorage.getItem(SESSION_KEY);
