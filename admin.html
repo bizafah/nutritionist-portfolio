@@ -222,7 +222,7 @@
         <strong class="admin-stat__value" id="statTotal">0</strong>
       </div>
       <div class="admin-stat">
-        <span class="admin-stat__label">Showing</span>
+        <span class="admin-stat__label">Pending</span>
         <strong class="admin-stat__value" id="statShowing">0</strong>
       </div>
       <div class="admin-stat admin-stat--approved">
@@ -248,7 +248,7 @@
 
     <!-- Section Tabs -->
     <div class="admin-tabs">
-      <button class="admin-tab is-active" data-tab="all">All</button>
+      <button class="admin-tab is-active" data-tab="all">Pending</button>
       <button class="admin-tab admin-tab--approved" data-tab="approved">Approved</button>
       <button class="admin-tab admin-tab--rejected" data-tab="rejected">Rejected</button>
     </div>
@@ -353,8 +353,13 @@
       const q = searchInput.value.trim().toLowerCase();
       let rows = allReservations;
 
-      // filter by tab
-      if (activeTab !== 'all') {
+      // "All" tab = only pending (New) rows — approved/rejected are moved out
+      if (activeTab === 'all') {
+        rows = rows.filter(r => {
+          const s = getStatus(r).toLowerCase();
+          return s !== 'approved' && s !== 'rejected';
+        });
+      } else {
         rows = rows.filter(r => getStatus(r).toLowerCase() === activeTab);
       }
 
@@ -371,12 +376,17 @@
     function renderRows() {
       const rows = getFilteredRows();
       statTotal.textContent   = allReservations.length;
-      statShowing.textContent = rows.length;
+      // "Pending" stat always shows count of non-approved/rejected rows
+      const pendingCount = allReservations.filter(r => {
+        const s = getStatus(r).toLowerCase();
+        return s !== 'approved' && s !== 'rejected';
+      }).length;
+      statShowing.textContent = pendingCount;
       updateStatCounts();
 
       if (!rows.length) {
         const msg = activeTab === 'all'
-          ? 'No reservations found.'
+          ? 'No pending reservations.'
           : `No ${activeTab} reservations.`;
         tbody.innerHTML = `<tr><td colspan="9" class="admin-empty">${msg}</td></tr>`;
         return;
